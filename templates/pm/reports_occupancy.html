@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Occupancy Report{% endblock %}
+
+{% block content %}
+<h1>Occupancy Report</h1>
+
+<div class="mb-3">
+    <img src="{% url 'reports_chart_occupancy' %}" class="img-fluid" alt="Occupancy Chart">
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Property</th>
+            <th>Total Units</th>
+            <th>Occupied</th>
+            <th>Vacant</th>
+            <th>Occupancy %</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in rows %}
+            <tr>
+                <td>{{ row.property }}</td>
+                <td>{{ row.total_units }}</td>
+                <td>{{ row.occupied_units }}</td>
+                <td>{{ row.vacant_units }}</td>
+                <td>{{ row.occupancy_pct }}%</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="5">No data.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr class="fw-bold">
+            <td>Total</td>
+            <td>{{ total_units }}</td>
+            <td>{{ total_occupied }}</td>
+            <td>{{ total_vacant }}</td>
+            <td>{{ total_occupancy_pct }}%</td>
+        </tr>
+    </tfoot>
+</table>
+{% endblock %}

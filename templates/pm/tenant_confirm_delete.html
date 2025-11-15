@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirm Delete{% endblock %}
+
+{% block content %}
+<h1>Confirm Delete</h1>
+
+<p>Are you sure you want to delete tenant <strong>{{ object }}</strong>?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a href="{% url 'tenant_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

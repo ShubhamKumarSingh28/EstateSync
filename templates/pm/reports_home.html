@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+<h1>Reports</h1>
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Rent Roll</h5>
+                <p class="card-text">View monthly rent roll with payment status.</p>
+                <a href="{% url 'reports_rent_roll' %}" class="btn btn-primary">View Report</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Aging Report</h5>
+                <p class="card-text">View overdue payments by aging bucket.</p>
+                <a href="{% url 'reports_aging' %}" class="btn btn-primary">View Report</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Occupancy Report</h5>
+                <p class="card-text">View occupancy rates by property.</p>
+                <a href="{% url 'reports_occupancy' %}" class="btn btn-primary">View Report</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

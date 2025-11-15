@@ -1,0 +1,6 @@
+{% load static %}
+<div class="card card-glass p-5 text-center">
+  <img src="{% static 'images/empty-state.svg' %}" alt="" width="120" class="mb-3 opacity-75">
+  <h5 class="mb-1">{{ title|default:"Nothing here yet" }}</h5>
+  <p class="text-muted mb-0">{{ subtitle|default:"Try adjusting filters or add a new record." }}</p>
+</div>

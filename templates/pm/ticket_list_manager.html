@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Maintenance Tickets{% endblock %}
+
+{% block content %}
+<h1>Maintenance Tickets</h1>
+
+<form method="get" class="mb-3">
+    <div class="row">
+        <div class="col-md-3">
+            <select name="status" class="form-select">
+                <option value="">All Status</option>
+                <option value="PENDING" {% if request.GET.status == "PENDING" %}selected{% endif %}>Pending</option>
+                <option value="IN_PROGRESS" {% if request.GET.status == "IN_PROGRESS" %}selected{% endif %}>In Progress</option>
+                <option value="COMPLETED" {% if request.GET.status == "COMPLETED" %}selected{% endif %}>Completed</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select name="property" class="form-select">
+                <option value="">All Properties</option>
+                {% for property in properties %}
+                    <option value="{{ property.id }}" {% if request.GET.property == property.id|stringformat:"s" %}selected{% endif %}>
+                        {{ property.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select name="assigned_to" class="form-select">
+                <option value="">All Assignees</option>
+                {% for user in users %}
+                    <option value="{{ user.id }}" {% if request.GET.assigned_to == user.id|stringformat:"s" %}selected{% endif %}>
+                        {{ user.username }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-secondary">Filter</button>
+        </div>
+    </div>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Unit</th>
+            <th>Title</th>
+            <th>Created By</th>
+            <th>Status</th>
+            <th>Priority</th>
+            <th>Assigned To</th>
+            <th>Created</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ticket in tickets %}
+            <tr>
+                <td>{{ ticket.unit }}</td>
+                <td>{{ ticket.title }}</td>
+                <td>{{ ticket.created_by|default:"N/A" }}</td>
+                <td>
+                    {% if ticket.status == "PENDING" %}
+                        <span class="badge bg-warning">Pending</span>
+                    {% elif ticket.status == "IN_PROGRESS" %}
+                        <span class="badge bg-info">In Progress</span>
+                    {% elif ticket.status == "COMPLETED" %}
+                        <span class="badge bg-success">Completed</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if ticket.priority == "HIGH" %}
+                        <span class="badge bg-danger">High</span>
+                    {% elif ticket.priority == "MEDIUM" %}
+                        <span class="badge bg-warning">Medium</span>
+                    {% else %}
+                        <span class="badge bg-secondary">Low</span>
+                    {% endif %}
+                </td>
+                <td>{{ ticket.assigned_to|default:"Unassigned" }}</td>
+                <td>{{ ticket.created_at|date:"Y-m-d" }}</td>
+                <td>
+                    <a href="{% url 'ticket_edit_manager' ticket.pk %}" class="btn btn-sm btn-primary">Edit</a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="8">No tickets found.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if is_paginated %}
+<nav aria-label="Tickets pages">
+  <ul class="pagination">
+    {% if page_obj.has_previous %}
+      <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&{{ request.GET.urlencode }}">Previous</a></li>
+    {% endif %}
+    <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+    {% if page_obj.has_next %}
+      <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&{{ request.GET.urlencode }}">Next</a></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}
+{% endblock %}

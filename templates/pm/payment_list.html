@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load pm_extras %}
+
+{% block title %}Payments{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Payments</h1>
+    <div>
+        <a href="{% url 'payments_export' %}?{{ request.GET.urlencode }}" class="btn btn-success">Export CSV</a>
+        <a href="{% url 'payment_create' %}" class="btn btn-primary">Add Payment</a>
+    </div>
+</div>
+
+<form method="get" class="mb-3">
+    <div class="row">
+        <div class="col-md-3">
+            <select name="tenant" class="form-select">
+                <option value="">All Tenants</option>
+                {% for tenant in tenants %}
+                    <option value="{{ tenant.id }}" {% if request.GET.tenant == tenant.id|stringformat:"s" %}selected{% endif %}>
+                        {{ tenant }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select name="lease" class="form-select">
+                <option value="">All Leases</option>
+                {% for lease in leases %}
+                    <option value="{{ lease.id }}" {% if request.GET.lease == lease.id|stringformat:"s" %}selected{% endif %}>
+                        {{ lease.unit }} - {{ lease.tenant }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <input type="month" name="month" class="form-control" value="{{ request.GET.month }}">
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-secondary">Filter</button>
+        </div>
+    </div>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Tenant</th>
+            <th>Property</th>
+            <th>Unit</th>
+            <th>Amount</th>
+            <th>Method</th>
+            <th>Reference</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for payment in payments %}
+            <tr>
+                <td>{{ payment.date }}</td>
+                <td>{{ payment.lease.tenant }}</td>
+                <td>{{ payment.lease.unit.property.name }}</td>
+                <td>{{ payment.lease.unit.unit_number }}</td>
+                <td>₹{{ payment.amount }}</td>
+                <td>{{ payment.get_method_display }}</td>
+                <td>{{ payment.reference|default:"N/A" }}</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="7">No payments found.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if is_paginated %}
+<nav aria-label="Payments pages">
+  <ul class="pagination">
+    {% if page_obj.has_previous %}
+      <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&{{ request.GET.urlencode }}">Previous</a></li>
+    {% endif %}
+    <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+    {% if page_obj.has_next %}
+      <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&{{ request.GET.urlencode }}">Next</a></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}
+{% endblock %}

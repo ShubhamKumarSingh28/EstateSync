@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Ticket{% endblock %}
+
+{% block content %}
+<h1>Edit Maintenance Ticket</h1>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">{{ object.title }}</h5>
+        <p class="card-text"><strong>Unit:</strong> {{ object.unit }}</p>
+        <p class="card-text"><strong>Description:</strong> {{ object.description }}</p>
+        <p class="card-text"><strong>Created By:</strong> {{ object.created_by|default:"N/A" }}</p>
+        <p class="card-text"><strong>Created:</strong> {{ object.created_at|date:"Y-m-d H:i" }}</p>
+    </div>
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a href="{% url 'ticket_list_manager' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

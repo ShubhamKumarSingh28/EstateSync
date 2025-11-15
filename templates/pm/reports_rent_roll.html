@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load pm_extras %}
+
+{% block title %}Rent Roll Report{% endblock %}
+
+{% block content %}
+<div class="row mb-3">
+    <div class="col">
+        <h1>Rent Roll Report</h1>
+        <p class="text-muted">Monthly rent collection status</p>
+    </div>
+    <div class="col-auto">
+        <a href="{% url 'reports_rent_roll_csv' %}?month={{ month }}" class="btn btn-success">
+            <i class="bi bi-download"></i> Export CSV
+        </a>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-2">
+            <div class="col-auto">
+                <label class="form-label">Month</label>
+                <input type="month" name="month" value="{{ month }}" class="form-control">
+            </div>
+            <div class="col-auto d-flex align-items-end">
+                <button type="submit" class="btn btn-primary">Filter</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% if rows %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Unit</th>
+                        <th>Tenant</th>
+                        <th>Monthly Rent</th>
+                        <th>Paid</th>
+                        <th>Outstanding</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in rows %}
+                    <tr>
+                        <td>{{ row.property }}</td>
+                        <td>{{ row.unit }}</td>
+                        <td>{{ row.tenant }}</td>
+                        <td>₹{{ row.monthly_rent }}</td>
+                        <td class="text-success">₹{{ row.paid }}</td>
+                        <td class="{% if row.outstanding > 0 %}text-danger{% endif %}">₹{{ row.outstanding }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr class="fw-bold">
+                        <td colspan="3">Total</td>
+                        <td>₹{{ total_rent }}</td>
+                        <td class="text-success">₹{{ total_paid }}</td>
+                        <td class="{% if total_outstanding > 0 %}text-danger{% endif %}">₹{{ total_outstanding }}</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-inbox fs-1 text-muted mb-3"></i>
+            <p class="text-muted">No active leases for this month</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

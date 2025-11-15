@@ -1,0 +1,50 @@
+:root{
+  --brand:#0d6efd;
+  --card-bg: rgba(255,255,255,.74);
+  --card-bd: rgba(255,255,255,.35);
+  --shadow: 0 10px 30px rgba(0,0,0,.12);
+  --radius: 1rem;
+}
+
+html,body{ height:100%; }
+body{
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif;
+}
+
+/* Containers */
+.container-max{ max-width:1240px; }
+
+/* Navbar styles moved to site-bg.css */
+
+/* Glass card */
+.card-glass{
+  background: var(--card-bg);
+  border: 1px solid var(--card-bd);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Tables */
+.table-clean thead th{
+  background: rgba(255,255,255,.85);
+  position: sticky; top:0; z-index:1;
+}
+.table-hover tbody tr:hover{ background: rgba(0,0,0,.03); }
+
+/* Forms: hide default help text; show invalid only when needed */
+.form-text, .helptext { display: none !important; }
+.is-invalid ~ .invalid-feedback { display:block; }
+
+/* Messages */
+.alert-glass{
+  background: rgba(255,255,255,.9);
+  border-color: var(--card-bd);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* Utility */
+.shadow-soft{ box-shadow: var(--shadow); }
+.rounded-2xl{ border-radius: 1.25rem; }

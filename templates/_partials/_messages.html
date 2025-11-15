@@ -1,0 +1,10 @@
+{% if messages %}
+  <div class="mb-3">
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags|default:'secondary' }} alert-glass d-flex justify-content-between align-items-center" data-autodismiss="true" role="alert">
+        <div>{{ message }}</div>
+        <button class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
